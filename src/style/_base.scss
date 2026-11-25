@@ -1,0 +1,16 @@
+@use './variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: $breakpoint-desktop;
+  width: 100%;
+  padding-inline: 16px;
+}

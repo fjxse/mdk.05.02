@@ -1,0 +1,19 @@
+@use 'variables.scss' as *;
+
+@mixin phone {
+  @media (min-width: $breakpoint-phone) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}

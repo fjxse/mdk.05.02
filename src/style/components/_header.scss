@@ -1,0 +1,48 @@
+@use './../variables' as *;
+
+.header {
+  width: 100%;
+  background-color: $bg-white;
+  height: 88px;
+  display: flex;
+  align-items: center;
+
+  &__logo {
+    width: 97px;
+    height: 51px;
+  }
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+  }
+
+  &__contacts {
+    display: none;
+  }
+
+  &__service {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    &::before {
+      content: '';
+      width: 2px;
+      height: 32px;
+      background-color: $muted;
+    }
+  }
+}
