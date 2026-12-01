@@ -12,7 +12,7 @@
   }
 }
 
-@mixin tablet {
+@mixin desktop {
   @media (min-width: $breakpoint-desktop) {
     @content;
   }

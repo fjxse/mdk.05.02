@@ -1,4 +1,24 @@
 @use './variables' as *;
+@use '/src/style/mixins' as *;
+
+@font-face {
+  font-family: 'TT Lakes';
+  src: url('/src/assets/fonts/TTLakes-Regular.ttf');
+  font-style: normal;
+  font-weight: $text-weight;
+}
+
+@font-face {
+  font-family: 'TT Lakes';
+  src: url('/src/assets/fonts/TTLakes-Bold.ttf');
+  font-weight: $title-weight;
+}
+
+@font-face {
+  font-family: 'TT Lakes';
+  src: url('/src/assets/fonts/TTLakes-Medium.ttf');
+  font-weight: $text-btn-weight;
+}
 
 *,
 *::before,
@@ -6,6 +26,7 @@
   box-sizing: border-box;
   padding: 0;
   margin: 0;
+  font-family: 'TT Lakes';
 }
 
 .container {
@@ -13,4 +34,23 @@
   max-width: $breakpoint-desktop;
   width: 100%;
   padding-inline: 16px;
+}
+
+main {
+  background-color: $bg-main;
+}
+
+body {
+  @include desktop {
+    display: flex;
+    flex-direction: row;
+  }
+}
+
+.title {
+  text-transform: uppercase;
+  font-weight: 100;
+  color: $text-muted;
+  font-size: 1rem;
+  margin-bottom: 32px;
 }

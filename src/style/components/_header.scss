@@ -1,4 +1,5 @@
 @use './../variables' as *;
+@use '/src/style/mixins' as *;
 
 .header {
   width: 100%;
@@ -27,6 +28,7 @@
   &__actions {
     display: flex;
     align-items: center;
+    justify-content: space-between;
   }
 
   &__contacts {
@@ -44,5 +46,41 @@
       height: 32px;
       background-color: $muted;
     }
+  }
+
+  @include tablet {
+    &__contacts {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    &__actions {
+      gap: 16px;
+    }
+
+    &__brand {
+      gap: 42px;
+    }
+
+    &__logo {
+      position: relative;
+    }
+
+    &__logo::before {
+      position: absolute;
+      content: '';
+      width: 2px;
+      height: 32px;
+      background-color: $muted;
+      left: -22px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  @include desktop {
+    display: none;
   }
 }

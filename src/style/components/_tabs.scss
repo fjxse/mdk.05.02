@@ -1,0 +1,33 @@
+@use '/src/style/variables' as *;
+@use '/src/style/mixins' as *;
+
+.tabs {
+  display: flex;
+  overflow: auto;
+  gap: 4px;
+  scrollbar-width: none;
+  padding: 24px 0;
+
+  &__item {
+    flex-shrink: 0;
+    font-size: $tabs-size;
+    font-weight: $tabs-weight;
+    line-height: $tabs-line-height;
+    background: none;
+    border: none;
+    color: $text-muted;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 20px;
+
+    &--active {
+      border: 2px solid $accent-color;
+      background-color: $bg-white;
+    }
+  }
+
+  @include desktop {
+    overflow: visible;
+    flex-wrap: wrap;
+  }
+}
