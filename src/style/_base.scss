@@ -34,6 +34,10 @@
   max-width: $breakpoint-desktop;
   width: 100%;
   padding-inline: 16px;
+
+  @include desktop {
+    padding-inline: 32px;
+  }
 }
 
 main {
@@ -42,15 +46,6 @@ main {
 
 body {
   @include desktop {
-    display: flex;
-    flex-direction: row;
+    padding-left: $menu-width;
   }
-}
-
-.title {
-  text-transform: uppercase;
-  font-weight: 100;
-  color: $text-muted;
-  font-size: 1rem;
-  margin-bottom: 32px;
 }

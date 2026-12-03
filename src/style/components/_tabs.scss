@@ -14,15 +14,22 @@
     font-weight: $tabs-weight;
     line-height: $tabs-line-height;
     background: none;
-    border: none;
-    color: $text-muted;
-    border: none;
+    border: 2px solid transparent;
     border-radius: 6px;
-    padding: 8px 20px;
+    padding: 6px 18px;
+    color: $text-muted;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+
+    &:hover {
+      border-color: $accent-color;
+      color: $text-color;
+    }
 
     &--active {
-      border: 2px solid $accent-color;
+      border-color: $accent-color;
       background-color: $bg-white;
+      color: $text-color;
     }
   }
 

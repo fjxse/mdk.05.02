@@ -1,0 +1,46 @@
+@use '/src/style/variables' as *;
+@use '/src/style/mixins' as *;
+
+.footer {
+  background-color: $bg-main;
+}
+
+.footer__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-block: 32px;
+  text-align: center;
+
+  @include desktop {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.footer__copyright,
+.footer__policy,
+.footer__info {
+  font-size: $text-size;
+  line-height: 16px;
+  color: $text-muted;
+}
+
+.footer__policy {
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $primary-color;
+  }
+}
+
+.footer__info {
+  @include desktop {
+    max-width: 330px;
+    text-align: right;
+  }
+}

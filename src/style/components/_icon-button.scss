@@ -10,4 +10,13 @@
   border: none;
   border-radius: 50%;
   cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+
+  &:active {
+    background-color: $primary-active;
+  }
 }

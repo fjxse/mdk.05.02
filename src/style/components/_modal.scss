@@ -1,0 +1,192 @@
+@use '/src/style/variables' as *;
+@use '/src/style/mixins' as *;
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+.modal {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
+
+  &--active {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.7);
+  }
+
+  &__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 24px 16px;
+    background-color: $bg-white;
+    border-radius: 0;
+    transform: translateX(100%);
+    transition: transform 0.3s;
+  }
+
+  &--active &__panel {
+    transform: translateX(0);
+  }
+
+  &__close {
+    align-self: flex-start;
+  }
+
+  &__title {
+    position: relative;
+    margin-top: 40px;
+    font-size: $title-size;
+    font-weight: $title-weight;
+    line-height: 32px;
+    color: $text-color;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -16px;
+      width: 4px;
+      height: 32px;
+      border-radius: 0 20px 20px 0;
+      background-color: $accent-color;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 0 16px;
+    border: 1px solid $muted;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: $text-color;
+    outline: none;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:focus {
+      border-color: $accent-color;
+    }
+  }
+
+  &__input {
+    height: 48px;
+  }
+
+  &__textarea {
+    height: 118px;
+    padding-block: 12px;
+    resize: none;
+  }
+
+  &__note {
+    font-size: $text-size;
+    line-height: 20px;
+    color: $text-muted;
+  }
+
+  &__note-link {
+    color: $primary-color;
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $primary-hover;
+    }
+
+    &:active {
+      color: $primary-active;
+    }
+  }
+
+  &__submit {
+    display: flex;
+    align-items: center;
+    align-self: flex-end;
+    gap: 8px;
+    height: 32px;
+    padding: 0 8px 0 12px;
+    border: none;
+    border-radius: 16px;
+    background-color: $primary-color;
+    font-size: 0.75rem;
+    font-weight: $text-btn-weight;
+    line-height: 16px;
+    text-transform: uppercase;
+    color: $bg-white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: $primary-hover;
+    }
+
+    &:active {
+      background-color: $primary-active;
+    }
+
+    & img {
+      display: block;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  @include tablet {
+    justify-content: flex-end;
+    align-items: stretch;
+
+    &__panel {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      margin: 0;
+      padding: 32px;
+      border-radius: 0;
+      box-shadow: -8px 0 32px rgba(27, 28, 33, 0.12);
+    }
+
+    &__close {
+      position: absolute;
+      top: 32px;
+      left: -73px;
+      align-self: auto;
+    }
+
+    &__title {
+      margin-top: 0;
+      line-height: 40px;
+
+      &::before {
+        left: -32px;
+        height: 40px;
+      }
+    }
+  }
+}

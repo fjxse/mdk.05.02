@@ -1,0 +1,193 @@
+@use '/src/style/variables' as *;
+@use '/src/style/mixins' as *;
+
+.services-prices {
+  padding-bottom: 16px;
+
+  @include tablet {
+    padding-bottom: 48px;
+  }
+}
+
+.prices__swiper {
+  margin-top: 16px;
+
+  @include tablet {
+    margin-top: 32px;
+  }
+}
+
+.prices__head {
+  display: none;
+
+  @include tablet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 130px 120px 119px;
+    padding-inline: 24px;
+    margin-bottom: 32px;
+    font-size: $text-size;
+    line-height: 16px;
+    color: $text-muted;
+  }
+
+  @include desktop {
+    grid-template-columns: minmax(0, 1fr) 227px 192px 119px;
+  }
+}
+
+.prices__list {
+  @include tablet {
+    display: block;
+    list-style: none;
+    background-color: $bg-white;
+    border-radius: 8px;
+    transform: none !important;
+  }
+}
+
+.prices__item {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background-color: $bg-white;
+  border: 1px solid $muted;
+  border-radius: 8px;
+
+  @include tablet {
+    position: relative;
+    width: auto;
+    min-height: 65px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 130px 120px 119px;
+    align-items: center;
+    gap: 0;
+    margin-right: 0 !important;
+    padding: 0 24px;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  @include desktop {
+    grid-template-columns: minmax(0, 1fr) 227px 192px 119px;
+  }
+
+  & + &::before {
+    @include tablet {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background-color: $muted;
+    }
+  }
+}
+
+.prices__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prices__label {
+  font-size: $text-size;
+  line-height: 16px;
+  color: $text-muted;
+
+  @include tablet {
+    display: none;
+  }
+}
+
+.prices__value {
+  font-size: 1rem;
+  line-height: 18px;
+  color: $text-color;
+}
+
+.prices__btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0 8px 0 12px;
+  border: none;
+  border-radius: 16px;
+  background-color: $primary-color;
+  font-size: 0.75rem;
+  font-weight: $text-btn-weight;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: $bg-white;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+
+  &:active {
+    background-color: $primary-active;
+  }
+
+  @include tablet {
+    margin-left: 0;
+    justify-self: end;
+  }
+
+  & img {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.prices__note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.prices__note-text {
+  max-width: 421px;
+  font-size: $text-size;
+  line-height: 20px;
+  color: $text-muted;
+}
+
+.prices__link {
+  max-width: 192px;
+  font-size: $text-size;
+  font-weight: $text-btn-weight;
+  line-height: 24px;
+  color: $text-color;
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $primary-color;
+  }
+
+  @include tablet {
+    max-width: none;
+  }
+
+  @include desktop {
+    font-size: 1rem;
+  }
+
+  & img {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+}

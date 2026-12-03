@@ -1,5 +1,6 @@
 @use 'swiper/css';
 @use 'swiper/css/pagination';
+@use '/src/style/variables' as *;
 @use '/src/style/mixins' as *;
 
 .swiper {
@@ -8,35 +9,6 @@
 
   @include tablet {
     overflow: visible;
-  }
-
-  &-wrapper {
-    @include tablet {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px 24px;
-      width: 100%;
-      transform: none !important;
-
-      &:not(.swiper-wrapper-open) .card:nth-child(n + 7) {
-        display: none;
-      }
-    }
-
-    @include desktop {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px 32px;
-
-      &:not(.swiper-wrapper-open) {
-        .card:nth-child(n + 7) {
-          display: flex;
-        }
-
-        .card:nth-child(n + 9) {
-          display: none;
-        }
-      }
-    }
   }
 
   &-pagination {
@@ -49,6 +21,51 @@
   }
 }
 
+.services-brands {
+  padding-bottom: 16px;
+
+  @include desktop {
+    padding-bottom: 48px;
+  }
+}
+
+.brands__swiper {
+  margin-top: 16px;
+
+  @include desktop {
+    margin-top: 24px;
+  }
+}
+
+.services-brands .swiper-wrapper {
+  @include tablet {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 24px;
+    width: 100%;
+    transform: none !important;
+
+    &:not(.swiper-wrapper-open) .card:nth-child(n + 7) {
+      display: none;
+    }
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 32px;
+
+    &:not(.swiper-wrapper-open) {
+      .card:nth-child(n + 7) {
+        display: flex;
+      }
+
+      .card:nth-child(n + 9) {
+        display: none;
+      }
+    }
+  }
+}
+
 .card {
   box-sizing: border-box;
   width: 240px;
@@ -56,13 +73,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: white;
+  background-color: $bg-white;
   padding-inline: 16px;
   border-radius: 6px;
-  border: 1px solid #eaeaea;
+  border: 1px solid $muted;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 8px 20px rgba(27, 28, 33, 0.08);
+  }
 
   @include tablet {
     width: 100%;
+    margin-right: 0 !important;
   }
 
   & &__logo {
@@ -81,6 +104,14 @@
     border-radius: 50%;
     flex-shrink: 0;
     cursor: pointer;
+
+    & img {
+      transition: transform 0.2s;
+    }
+
+    &:hover img {
+      transform: translateX(2px);
+    }
   }
 
   &__go {
@@ -90,7 +121,7 @@
   }
 }
 
-.card-all__btn {
+.more-btn {
   display: none;
 
   @include tablet {
@@ -101,7 +132,20 @@
     padding: 0;
     background: transparent;
     border: none;
+    font-size: $text-size;
+    font-weight: $text-btn-weight;
+    line-height: 24px;
+    color: $text-color;
     cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+
+  & img {
+    display: block;
   }
 }
 

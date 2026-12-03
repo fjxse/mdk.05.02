@@ -171,13 +171,19 @@
       <div class="menu__footer">
         <div class="menu__contacts">
           <div class="contact__btn">
-            <button class="icon-btn menu__btn">
+            <button
+              class="icon-btn menu__btn"
+              data-modal-open
+            >
               <img
                 src="./src/assets/img/call.svg"
                 alt="call"
               />
             </button>
-            <button class="icon-btn menu__btn">
+            <button
+              class="icon-btn menu__btn"
+              data-modal-open="feedback"
+            >
               <img
                 src="./src/assets/img/chat.svg"
                 alt="chat"
@@ -232,7 +238,7 @@
       <section class="hero">
         <div class="container hero__container">
           <div class="hero__head">
-            <h1 class="hero__title title">Услуги и сервисы</h1>
+            <h1 class="hero__title">Услуги и сервисы</h1>
             <div class="hero__service">
               <div class="service__item">
                 <p class="service__text">Оставить заявку</p>
@@ -276,20 +282,21 @@
 
                 <p class="text__about">
                   Мы успешно работаем с 1992 года и заслужили репутацию
-                  надежного партнера
-                  <span class="text__about--active">
-                    , что подтверждает большое количество постоянных клиентов.
-                    Мы гордимся тем, что к нам обращаются по рекомендациям и, в
-                    свою очередь, советуют нас родным и близким.
-                  </span>
+                  надежного партнера<span class="text__about--active">, что
+                  подтверждает большое количество постоянных клиентов. Мы
+                  гордимся тем, что к нам обращаются по рекомендациям и, в свою
+                  очередь, советуют нас родным и близким.</span>
                 </p>
               </div>
-              <button class="about__more-btn">
+              <button
+                class="about__more-btn"
+                aria-expanded="false"
+              >
                 <img
                   src="/src/assets/img/expand.svg"
-                  alt="about more button"
+                  alt=""
                 />
-                Читать далее
+                <span class="about__more-btn-text">Читать далее</span>
               </button>
             </div>
             <img
@@ -302,10 +309,15 @@
       </section>
 
       <section class="services-brands">
-        <div class="container brands__container">
-          <h2 class="title">Ремонт техники различных брендов</h2>
-          <!-- Swiper -->
-          <div class="swiper mySwiper">
+        <div class="section-header">
+          <div class="container">
+            <h2 class="section-header__title">
+              Ремонт техники различных брендов
+            </h2>
+          </div>
+        </div>
+        <div class="container">
+          <div class="swiper brands__swiper">
             <div class="swiper-wrapper">
               <div class="swiper-slide card">
                 <img
@@ -472,18 +484,510 @@
                 </button>
               </div>
             </div>
-            <button class="card-all__btn">
+            <button class="more-btn">
               <img
                 src="/src/assets/img/expand.svg"
-                alt="exp"
+                alt=""
               />
-              Показать все
+              <span class="more-btn__text">Показать все</span>
             </button>
-            <div class="swiper-pagination"></div>
+            <div class="swiper-pagination brands__pagination"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-devices">
+        <div class="section-header">
+          <div class="container">
+            <h2 class="section-header__title">
+              Ремонт различных видов техники
+            </h2>
+          </div>
+        </div>
+        <div class="container">
+          <div class="swiper devices__swiper">
+            <ul class="swiper-wrapper devices__list">
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт ноутбуков</h3>
+                <button
+                  class="device-card__btn"
+                  type="button"
+                  aria-label="Ремонт ноутбуков"
+                >
+                  <img
+                    src="/src/assets/img/go.svg"
+                    alt=""
+                  />
+                </button>
+              </li>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт планшетов</h3>
+                <button
+                  class="device-card__btn"
+                  type="button"
+                  aria-label="Ремонт планшетов"
+                >
+                  <img
+                    src="/src/assets/img/go.svg"
+                    alt=""
+                  />
+                </button>
+              </li>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт ПК</h3>
+                <button
+                  class="device-card__btn"
+                  type="button"
+                  aria-label="Ремонт ПК"
+                >
+                  <img
+                    src="/src/assets/img/go.svg"
+                    alt=""
+                  />
+                </button>
+              </li>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт мониторов</h3>
+                <button
+                  class="device-card__btn"
+                  type="button"
+                  aria-label="Ремонт мониторов"
+                >
+                  <img
+                    src="/src/assets/img/go.svg"
+                    alt=""
+                  />
+                </button>
+              </li>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт телефонов</h3>
+                <button
+                  class="device-card__btn"
+                  type="button"
+                  aria-label="Ремонт телефонов"
+                >
+                  <img
+                    src="/src/assets/img/go.svg"
+                    alt=""
+                  />
+                </button>
+              </li>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт принтеров</h3>
+                <button
+                  class="device-card__btn"
+                  type="button"
+                  aria-label="Ремонт принтеров"
+                >
+                  <img
+                    src="/src/assets/img/go.svg"
+                    alt=""
+                  />
+                </button>
+              </li>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт телевизоров</h3>
+                <button
+                  class="device-card__btn"
+                  type="button"
+                  aria-label="Ремонт телевизоров"
+                >
+                  <img
+                    src="/src/assets/img/go.svg"
+                    alt=""
+                  />
+                </button>
+              </li>
+              <li class="swiper-slide device-card">
+                <h3 class="device-card__title">Ремонт аудиотехники</h3>
+                <button
+                  class="device-card__btn"
+                  type="button"
+                  aria-label="Ремонт аудиотехники"
+                >
+                  <img
+                    src="/src/assets/img/go.svg"
+                    alt=""
+                  />
+                </button>
+              </li>
+            </ul>
+
+            <button class="more-btn">
+              <img
+                src="/src/assets/img/expand.svg"
+                alt=""
+              />
+              <span class="more-btn__text">Показать все</span>
+            </button>
+            <div class="swiper-pagination devices__pagination"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-prices">
+        <div class="section-header">
+          <div class="container">
+            <h2 class="section-header__title">Цены на услуги</h2>
+          </div>
+        </div>
+        <div class="container">
+          <div class="prices">
+            <div class="prices__head">
+              <span class="prices__head-col">Ремонтные услуги</span>
+              <span class="prices__head-col">Цена</span>
+              <span class="prices__head-col">Срок</span>
+            </div>
+
+            <div class="swiper prices__swiper">
+              <ul class="swiper-wrapper prices__list">
+                <li class="swiper-slide prices__item">
+                  <div class="prices__cell">
+                    <span class="prices__label">Ремонтные услуги</span>
+                    <span class="prices__value">Диагностика</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Цена</span>
+                    <span class="prices__value">Бесплатно</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Срок</span>
+                    <span class="prices__value">30 мин</span>
+                  </div>
+                  <button
+                    class="prices__btn"
+                    type="button"
+                  >
+                    <span>Заказать</span>
+                    <img
+                      src="/src/assets/img/goside.svg"
+                      alt=""
+                    />
+                  </button>
+                </li>
+
+                <li class="swiper-slide prices__item">
+                  <div class="prices__cell">
+                    <span class="prices__label">Ремонтные услуги</span>
+                    <span class="prices__value">Замена дисплея</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Цена</span>
+                    <span class="prices__value">1 000 ₽</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Срок</span>
+                    <span class="prices__value">30-120 мин</span>
+                  </div>
+                  <button
+                    class="prices__btn"
+                    type="button"
+                  >
+                    <span>Заказать</span>
+                    <img
+                      src="/src/assets/img/goside.svg"
+                      alt=""
+                    />
+                  </button>
+                </li>
+
+                <li class="swiper-slide prices__item">
+                  <div class="prices__cell">
+                    <span class="prices__label">Ремонтные услуги</span>
+                    <span class="prices__value">
+                      Замена полифонического динамика
+                    </span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Цена</span>
+                    <span class="prices__value">1 000 ₽</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Срок</span>
+                    <span class="prices__value">30-120 мин</span>
+                  </div>
+                  <button
+                    class="prices__btn"
+                    type="button"
+                  >
+                    <span>Заказать</span>
+                    <img
+                      src="/src/assets/img/goside.svg"
+                      alt=""
+                    />
+                  </button>
+                </li>
+
+                <li class="swiper-slide prices__item">
+                  <div class="prices__cell">
+                    <span class="prices__label">Ремонтные услуги</span>
+                    <span class="prices__value">
+                      Тестирование с выдачей технического заключения
+                    </span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Цена</span>
+                    <span class="prices__value">1 000 ₽</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Срок</span>
+                    <span class="prices__value">30-120 мин</span>
+                  </div>
+                  <button
+                    class="prices__btn"
+                    type="button"
+                  >
+                    <span>Заказать</span>
+                    <img
+                      src="/src/assets/img/goside.svg"
+                      alt=""
+                    />
+                  </button>
+                </li>
+
+                <li class="swiper-slide prices__item">
+                  <div class="prices__cell">
+                    <span class="prices__label">Ремонтные услуги</span>
+                    <span class="prices__value">
+                      Замена программного обеспечения
+                    </span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Цена</span>
+                    <span class="prices__value">1 000 ₽</span>
+                  </div>
+                  <div class="prices__cell">
+                    <span class="prices__label">Срок</span>
+                    <span class="prices__value">30-120 мин</span>
+                  </div>
+                  <button
+                    class="prices__btn"
+                    type="button"
+                  >
+                    <span>Заказать</span>
+                    <img
+                      src="/src/assets/img/goside.svg"
+                      alt=""
+                    />
+                  </button>
+                </li>
+              </ul>
+
+              <div class="swiper-pagination prices__pagination"></div>
+            </div>
+
+            <div class="prices__note">
+              <p class="prices__note-text">
+                Все цены указаны с учетом НДС. Стоимость ремонта указана на
+                единичную услугу. Для получения коммерческого предложения на
+                постоянное обслуживание, оставьте заявку.
+              </p>
+              <a
+                href="#"
+                class="prices__link"
+              >
+                Получить коммерческое предложение
+                <img
+                  src="/src/assets/img/more.svg"
+                  alt=""
+                />
+              </a>
+            </div>
           </div>
         </div>
       </section>
     </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__copyright">
+          <p>© 2019 CPS</p>
+          <p>Разработано командой Apesong</p>
+        </div>
+        <a
+          href="#"
+          class="footer__policy"
+        >
+          Политика конфиденциальности
+        </a>
+        <p class="footer__info">
+          Информация, размещенная на данной странице, не является публичной
+          офертой
+        </p>
+      </div>
+    </footer>
+
+    <div
+      class="modal"
+      data-modal="call"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div
+        class="modal__overlay"
+        data-modal-close
+      ></div>
+
+      <div class="modal__panel">
+        <button
+          class="modal__close icon-btn"
+          type="button"
+          aria-label="Закрыть"
+          data-modal-close
+        >
+          <img
+            src="/src/assets/img/close.svg"
+            alt=""
+          />
+        </button>
+
+        <h2
+          class="modal__title"
+          id="modal-title"
+        >
+          Заказать звонок
+        </h2>
+
+        <form class="modal__form">
+          <input
+            class="modal__input"
+            type="tel"
+            name="phone"
+            placeholder="Телефон"
+            aria-label="Телефон"
+            required
+          />
+
+          <p class="modal__note">
+            Нажимая “отправить”, вы даете согласие на
+            <a
+              href="#"
+              class="modal__note-link"
+            >
+              обработку персональных данных
+            </a>
+            и соглашаетесь с нашей
+            <a
+              href="#"
+              class="modal__note-link"
+            >
+              политикой конфиденциальности
+            </a>
+          </p>
+
+          <button
+            class="modal__submit"
+            type="submit"
+          >
+            Отправить
+            <img
+              src="/src/assets/img/goside.svg"
+              alt=""
+            />
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div
+      class="modal"
+      data-modal="feedback"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-feedback-title"
+    >
+      <div
+        class="modal__overlay"
+        data-modal-close
+      ></div>
+
+      <div class="modal__panel">
+        <button
+          class="modal__close icon-btn"
+          type="button"
+          aria-label="Закрыть"
+          data-modal-close
+        >
+          <img
+            src="/src/assets/img/close.svg"
+            alt=""
+          />
+        </button>
+
+        <h2
+          class="modal__title"
+          id="modal-feedback-title"
+        >
+          Обратная связь
+        </h2>
+
+        <form class="modal__form">
+          <input
+            class="modal__input"
+            type="text"
+            name="name"
+            placeholder="Имя"
+            aria-label="Имя"
+            required
+          />
+
+          <input
+            class="modal__input"
+            type="tel"
+            name="phone"
+            placeholder="Телефон"
+            aria-label="Телефон"
+            required
+          />
+
+          <input
+            class="modal__input"
+            type="email"
+            name="email"
+            placeholder="Электронная почта"
+            aria-label="Электронная почта"
+            required
+          />
+
+          <textarea
+            class="modal__textarea"
+            name="message"
+            placeholder="Сообщение"
+            aria-label="Сообщение"
+            required
+          ></textarea>
+
+          <p class="modal__note">
+            Нажимая “отправить”, вы даете согласие на
+            <a
+              href="#"
+              class="modal__note-link"
+            >
+              обработку персональных данных
+            </a>
+            и соглашаетесь с нашей
+            <a
+              href="#"
+              class="modal__note-link"
+            >
+              политикой конфиденциальности
+            </a>
+          </p>
+
+          <button
+            class="modal__submit"
+            type="submit"
+          >
+            Отправить
+            <img
+              src="/src/assets/img/goside.svg"
+              alt=""
+            />
+          </button>
+        </form>
+      </div>
+    </div>
 
     <script
       type="module"

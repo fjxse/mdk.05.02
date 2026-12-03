@@ -13,10 +13,10 @@
     left: 0;
   }
 
-  max-width: 310px;
+  max-width: $menu-width;
   width: 100%;
   height: 100vh;
-  padding-inline: 22px;
+  padding: 0 22px 32px;
   align-items: flex-start;
   flex-direction: column;
 
@@ -39,17 +39,29 @@
   &__email {
     color: $text-color;
     font-size: 1rem;
+    line-height: 24px;
     list-style: none;
     text-decoration: none;
     font-weight: 500;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $primary-color;
+    }
   }
 
   &__phone {
     color: $text-color;
     font-size: 1.5rem;
+    line-height: 32px;
     list-style: none;
     text-decoration: none;
     font-weight: 900;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $primary-color;
+    }
   }
 
   &__footer {
@@ -57,7 +69,11 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 40px;
+    gap: 8px;
+
+    @include tablet {
+      gap: 40px;
+    }
   }
 
   &__contacts {
@@ -88,6 +104,11 @@
     color: $text-color;
     font-size: 1rem;
     font-weight: 500;
+    transition: color 0.2s;
+
+    &:not(.menu__item--active):hover {
+      color: $primary-color;
+    }
 
     &--active {
       color: $text-muted;
@@ -117,15 +138,21 @@
     &__close {
       display: flex;
     }
-    max-width: 310px;
+    max-width: $menu-width;
   }
 
   @include desktop {
     display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    max-width: none;
+    width: $menu-width;
+    overflow-y: auto;
+
     &__close {
       display: none;
     }
-    max-width: 310px;
   }
 
   .contact__btn {
@@ -139,6 +166,12 @@
     text-decoration: none;
     list-style: none;
     font-weight: 500;
+    line-height: 24px;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $primary-color;
+    }
 
     &--active {
       color: $text-muted;
